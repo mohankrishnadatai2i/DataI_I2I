@@ -104,8 +104,8 @@ export const LandingPage: React.FC = () => {
   // Autofill details helper
   const handleAutofill = (email: string) => {
     setEmailInput(email);
-    // Autofill plaintext fallback which matches $2b$12$PLACEHOLDER_HASH in seeded database users
-    setPasswordInput('$2b$12$PLACEHOLDER_HASH');
+    // Autofill plaintext seeded password
+    setPasswordInput('Manoj@4462');
     setErrorMsg('');
   };
 
