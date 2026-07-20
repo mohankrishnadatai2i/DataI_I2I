@@ -11,6 +11,9 @@ import { Settings } from '../pages/settings/Settings';
 import { Unauthorized } from '../pages/unauthorized/Unauthorized';
 import { NotFound } from '../pages/not-found/NotFound';
 import { StoresList } from '../pages/stores/StoresList';
+import { Analytics } from '../pages/analytics/Analytics';
+import { Management } from '../pages/admin/Management';
+
 
 // 1. Root redirect dynamic routing based on permissions
 const RootRedirect: React.FC = () => {
@@ -82,6 +85,16 @@ export const AppRoutes: React.FC = () => {
         }
       />
       <Route
+        path="/analytics"
+        element={
+          <ProtectedRoute>
+            <RoleRoute permission="view:dashboard">
+              <Analytics />
+            </RoleRoute>
+          </ProtectedRoute>
+        }
+      />
+      <Route
         path="/stores"
         element={
           <ProtectedRoute>
@@ -91,6 +104,17 @@ export const AppRoutes: React.FC = () => {
           </ProtectedRoute>
         }
       />
+      <Route
+        path="/management"
+        element={
+          <ProtectedRoute>
+            <RoleRoute permission="view:user-management">
+              <Management />
+            </RoleRoute>
+          </ProtectedRoute>
+        }
+      />
+
       <Route
         path="/reports"
         element={

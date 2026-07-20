@@ -8,7 +8,9 @@ import {
   HeartPulse, 
   FileText, 
   Utensils,
-  Store
+  Store,
+  BarChart3,
+  Building
 } from 'lucide-react';
 
 export const Sidebar: React.FC = () => {
@@ -30,6 +32,14 @@ export const Sidebar: React.FC = () => {
       activeColor: 'text-blue-600 dark:text-blue-400 border-blue-500 bg-blue-50/40 dark:bg-blue-950/10'
     }] : []),
     ...(showDashboardTab ? [{
+      path: '/analytics',
+      label: 'Analytics',
+      icon: BarChart3,
+      color: 'text-violet-500',
+      bgColor: 'bg-violet-50/60 dark:bg-violet-950/20',
+      activeColor: 'text-violet-600 dark:text-violet-400 border-violet-500 bg-violet-50/40 dark:bg-violet-950/10'
+    }] : []),
+    ...(showDashboardTab ? [{
       path: '/stores',
       label: 'Stores',
       icon: Store,
@@ -44,6 +54,14 @@ export const Sidebar: React.FC = () => {
       color: 'text-emerald-500',
       bgColor: 'bg-emerald-50/60 dark:bg-emerald-950/20',
       activeColor: 'text-emerald-600 dark:text-emerald-400 border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/10'
+    }] : []),
+    ...(showUserTab ? [{
+      path: '/management',
+      label: 'Structure Config',
+      icon: Building,
+      color: 'text-orange-500',
+      bgColor: 'bg-orange-50/60 dark:bg-orange-950/20',
+      activeColor: 'text-orange-600 dark:text-orange-400 border-orange-500 bg-orange-50/40 dark:bg-orange-950/10'
     }] : []),
     ...(showUserTab ? [{
       path: '/users',
