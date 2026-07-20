@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Boolean, Date, Numeric, Text, ForeignKey, DateTime
+from sqlalchemy import Column, Integer, String, Boolean, Date, Numeric, Text, ForeignKey, DateTime, JSON
 from database import Base
 
 class Role(Base):
@@ -200,4 +200,80 @@ class OrderItem(Base):
     menu_item_id = Column(Integer, ForeignKey('menu_items.id'), nullable=False)
     quantity = Column(Integer, nullable=False)
     price = Column(Numeric(10, 2), nullable=False)
+
+
+class Permission(Base):
+    __tablename__ = 'permissions'
+    
+    id = Column(Integer, primary_key=True)
+    permission_name = Column(String(100), nullable=False, unique=True)
+    description = Column(Text, nullable=True)
+    created_at = Column(DateTime, nullable=True)
+
+
+class RolePermission(Base):
+    __tablename__ = 'role_permissions'
+    
+    role_id = Column(Integer, ForeignKey('roles.id'), primary_key=True)
+    permission_id = Column(Integer, ForeignKey('permissions.id'), primary_key=True)
+    created_at = Column(DateTime, nullable=True)
+
+
+class ReportHistory(Base):
+    __tablename__ = 'report_history'
+    
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey('users.id'), nullable=False)
+    report_id = Column(Integer, ForeignKey('generated_reports.report_id'), nullable=False)
+    action = Column(String(50), nullable=False)
+    performed_at = Column(DateTime, nullable=True)
+
+
+class LLMRequest(Base):
+    __tablename__ = 'llm_requests'
+    
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey('users.id'), nullable=False)
+    prompt = Column(Text, nullable=False)
+    response = Column(Text, nullable=False)
+    model_used = Column(String(100), nullable=False)
+    tokens_used = Column(Integer, nullable=True)
+    created_at = Column(DateTime, nullable=True)
+
+
+class UserSession(Base):
+    __tablename__ = 'user_sessions'
+    
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey('users.id'), nullable=False)
+    session_token = Column(String(255), nullable=False, unique=True)
+    ip_address = Column(String(45), nullable=True)
+    user_agent = Column(Text, nullable=True)
+    expires_at = Column(DateTime, nullable=False)
+    created_at = Column(DateTime, nullable=True)
+
+
+class AuditLog(Base):
+    __tablename__ = 'audit_logs'
+    
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey('users.id'), nullable=True)
+    action = Column(String(100), nullable=False)
+    table_name = Column(String(100), nullable=False)
+    record_id = Column(Integer, nullable=True)
+    old_values = Column(JSON, nullable=True)
+    new_values = Column(JSON, nullable=True)
+    created_at = Column(DateTime, nullable=True)
+
+
+class RefreshToken(Base):
+    __tablename__ = 'refresh_tokens'
+    
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey('users.id'), nullable=False)
+    token = Column(String(512), nullable=False, unique=True)
+    expires_at = Column(DateTime, nullable=False)
+    is_revoked = Column(Boolean, nullable=False, default=False)
+    created_at = Column(DateTime, nullable=True)
+
 

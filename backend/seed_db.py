@@ -51,6 +51,37 @@ def seed_db():
         """
         conn.execute(text(roles_sql))
 
+        # 1b. Seed Permissions and Role Permissions
+        print("Seeding permissions...")
+        permissions_sql = """
+        INSERT INTO permissions (id, permission_name, description) VALUES
+        (1, 'view:dashboard', 'Dashboard View access'),
+        (2, 'view:reports', 'Reports registers access'),
+        (3, 'view:user-management', 'User management administrative access'),
+        (4, 'view:system-health', 'Diagnostics monitor access'),
+        (5, 'view:scope-filters', 'Scope filtering selectors access')
+        ON CONFLICT (id) DO NOTHING;
+        """
+        conn.execute(text(permissions_sql))
+
+        print("Seeding role_permissions...")
+        role_permissions_sql = """
+        INSERT INTO role_permissions (role_id, permission_id) VALUES
+        -- Corporate Administrator
+        (1, 1), (1, 2), (1, 5),
+        -- Regional Manager
+        (2, 1), (2, 2),
+        -- District Manager
+        (3, 1), (3, 2),
+        -- Store Manager
+        (4, 1), (4, 2),
+        -- Administrator
+        (5, 3), (5, 5)
+        ON CONFLICT (role_id, permission_id) DO NOTHING;
+        """
+        conn.execute(text(role_permissions_sql))
+
+
         # 2. Seed Corporates
         print("Seeding 1 corporate...")
         corporate_sql = """
@@ -350,6 +381,8 @@ def seed_db():
         conn.execute(text("SELECT setval('districts_id_seq', COALESCE((SELECT MAX(id)+1 FROM districts), 1), false);"))
         conn.execute(text("SELECT setval('regions_id_seq', COALESCE((SELECT MAX(id)+1 FROM regions), 1), false);"))
         conn.execute(text("SELECT setval('corporates_id_seq', COALESCE((SELECT MAX(id)+1 FROM corporates), 1), false);"))
+        conn.execute(text("SELECT setval('permissions_id_seq', COALESCE((SELECT MAX(id)+1 FROM permissions), 1), false);"))
+
 
         print("Seeding completed successfully!")
 
